@@ -1,0 +1,72 @@
+Re-run on the box, 6 Dec 2026, 5:55 PM CT. Docker is not installed on this box. The real Docker Compose v5.8.1 CLI was pointed at rootless podman's Docker-compatible API socket (DOCKER_HOST). Build only; the containers were not started.
+
+# Sun 06 Dec 2026 5:55:32 PM CST
+$ docker compose build --no-cache
+ Image break-a-distributed-system-on-purpose-node2 Building 
+ Image break-a-distributed-system-on-purpose-node1 Building 
+ Image break-a-distributed-system-on-purpose-node3 Building 
+ Image break-a-distributed-system-on-purpose-node2 Building 
+ Image break-a-distributed-system-on-purpose-node1 Building 
+ Image break-a-distributed-system-on-purpose-node3 Building 
+Sending build context to Docker daemon  2.331kB
+
+Sending build context to Docker daemon  2.331kB
+
+Sending build context to Docker daemon  2.331kB
+
+STEP 1/5: FROM python:3.12-slim
+STEP 1/5: FROM python:3.12-slim
+STEP 1/5: FROM python:3.12-slim
+STEP 2/5: WORKDIR /srv
+STEP 2/5: WORKDIR /srv
+STEP 2/5: WORKDIR /srv
+--> 3d6a8f0710eb
+--> 6b64f09d47dd
+--> b2ffa0d25e8b
+STEP 3/5: COPY node.py .
+STEP 3/5: COPY node.py .
+STEP 3/5: COPY node.py .
+--> ff4b5e34d335
+--> 73b0cc8fb9f1
+STEP 4/5: ENTRYPOINT ["python", "-u", "node.py"]
+--> 3dcc7596c745
+STEP 4/5: ENTRYPOINT ["python", "-u", "node.py"]
+STEP 4/5: ENTRYPOINT ["python", "-u", "node.py"]
+--> e84edf42120b
+STEP 5/5: LABEL "com.docker.compose.image.builder"="classic"
+COMMIT docker.io/library/break-a-distributed-system-on-purpose-node3
+--> 89f8e9a63195
+--> eaaa6047d379
+--> dfe1ca1237e7
+Successfully tagged docker.io/library/break-a-distributed-system-on-purpose-node3:latest
+STEP 5/5: LABEL "com.docker.compose.image.builder"="classic"
+STEP 5/5: LABEL "com.docker.compose.image.builder"="classic"
+COMMIT docker.io/library/break-a-distributed-system-on-purpose-node2
+COMMIT docker.io/library/break-a-distributed-system-on-purpose-node1
+--> f057d0977f52
+Successfully tagged docker.io/library/break-a-distributed-system-on-purpose-node2:latest
+--> ac8d5fc87135
+Successfully tagged docker.io/library/break-a-distributed-system-on-purpose-node1:latest
+dfe1ca1237e70821c5d48cc493f9819a042667c4158d4955aac9a9e2f46c4d6f
+Successfully built dfe1ca1237e7
+Successfully tagged break-a-distributed-system-on-purpose-node3
+ Image break-a-distributed-system-on-purpose-node3 Built 
+ Image break-a-distributed-system-on-purpose-node3 Built 
+f057d0977f5225f37c67d84891ec0b5dead295079bc620c1d5fbddf477b8fb60
+Successfully built f057d0977f52
+Successfully tagged break-a-distributed-system-on-purpose-node2
+ Image break-a-distributed-system-on-purpose-node2 Built 
+ Image break-a-distributed-system-on-purpose-node2 Built 
+ac8d5fc871355f7a298bad302e22d9501dd84dfc5f538ee5a5cd535b6a5d0a9f
+Successfully built ac8d5fc87135
+Successfully tagged break-a-distributed-system-on-purpose-node1
+ Image break-a-distributed-system-on-purpose-node1 Built 
+ Image break-a-distributed-system-on-purpose-node1 Built 
+exit status: 0
+$ docker compose images
+CONTAINER           REPOSITORY          TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+$ podman images   # docker is not installed on this box; podman is the engine behind the Docker-compatible API socket
+REPOSITORY                                                     TAG          IMAGE ID      CREATED             SIZE
+docker.io/library/break-a-distributed-system-on-purpose-node2  latest       f057d0977f52  24 seconds ago      124 MB
+docker.io/library/break-a-distributed-system-on-purpose-node1  latest       ac8d5fc87135  24 seconds ago      124 MB
+docker.io/library/break-a-distributed-system-on-purpose-node3  latest       dfe1ca1237e7  25 seconds ago      124 MB
