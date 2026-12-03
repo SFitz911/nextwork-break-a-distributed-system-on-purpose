@@ -1,0 +1,26 @@
+$ ./experiment.sh
+
+-- 1. all connected, CP
+ok   write fruit=apple on node1: 200
+ok   node :5001 reads fruit: apple
+ok   node :5002 reads fruit: apple
+ok   node :5003 reads fruit: apple
+-- 2. node3 cut off, CP refuses
+ok   write town=Lima on node1: 503
+{"node": "node1", "policy": "CP", "refused": "town", "unreachable": ["node3:5000"]}
+ok   node1 kept nothing for town: (none)
+ok   node2 kept nothing for town either: (none)
+-- 3. switch to AP and split the cluster two ways
+ok   AP write owner=one on node1 (node3 cut off): 200
+{"node": "node1", "policy": "AP", "stored": "owner", "copied_to": ["node2:5000"], "not_copied_to": ["node3:5000"]}
+ok   AP write owner=three on node3 (node1 cut off): 200
+{"node": "node3", "policy": "AP", "stored": "owner", "copied_to": ["node2:5000"], "not_copied_to": ["node1:5000"]}
+ok   node1 still says: one
+ok   node3 says: three
+-- 4. heal: every node pulls from its peers, newest write wins
+ok   node :5001 after heal: three
+ok   node :5002 after heal: three
+ok   node :5003 after heal: three
+EVERY CAP CHECK PASSED
+
+[exit code 0]
